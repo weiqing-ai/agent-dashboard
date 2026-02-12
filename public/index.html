@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 团队监控面板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🔭 Agent 团队</div>
+    <nav>
+      <button class="tab active" data-tab="dashboard">仪表盘</button>
+      <button class="tab" data-tab="messages">消息流</button>
+      <button class="tab" data-tab="tasks">任务看板</button>
+      <button class="tab" data-tab="history">历史记录</button>
+    </nav>
+    <div class="status" id="conn-status">●  连接中…</div>
+  </header>
+
+  <main>
+    <section id="dashboard" class="panel active">
+      <div id="teams-container"></div>
+      <div id="empty-state" class="empty">
+        <h2>未发现团队</h2>
+        <p>正在监听 <code>~/.claude/teams/</code> 目录的 Agent 团队数据。</p>
+        <p>运行 <code>npm run demo</code> 生成演示数据。</p>
+      </div>
+    </section>
+
+    <section id="messages" class="panel">
+      <div class="messages-controls">
+        <select id="team-filter"><option value="">所有团队</option></select>
+        <select id="agent-filter"><option value="">所有 Agent</option></select>
+      </div>
+      <div id="message-stream" class="message-stream"></div>
+    </section>
+
+    <section id="tasks" class="panel">
+      <div class="kanban">
+        <div class="kanban-col">
+          <h3>📋 待处理</h3>
+          <div id="tasks-pending" class="kanban-cards"></div>
+        </div>
+        <div class="kanban-col">
+          <h3>🔨 进行中</h3>
+          <div id="tasks-in-progress" class="kanban-cards"></div>
+        </div>
+        <div class="kanban-col">
+          <h3>✅ 已完成</h3>
+          <div id="tasks-completed" class="kanban-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div id="history-list" class="history-list">
+        <p class="muted">消息历史会在数据流入时自动记录。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

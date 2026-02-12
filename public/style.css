@@ -1,0 +1,66 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242836;
+  --border: #2e3348; --text: #e4e4e7; --muted: #71717a;
+  --accent: #6366f1; --green: #10b981; --amber: #f59e0b; --cyan: #22d3ee; --red: #ef4444;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+header { display: flex; align-items: center; gap: 1.5rem; padding: .75rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.logo { font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
+nav { display: flex; gap: .25rem; }
+.tab { background: none; border: none; color: var(--muted); padding: .5rem 1rem; border-radius: 6px; cursor: pointer; font-size: .875rem; }
+.tab:hover { color: var(--text); background: var(--surface2); }
+.tab.active { color: var(--text); background: var(--accent); }
+.status { margin-left: auto; font-size: .75rem; white-space: nowrap; }
+.status.connected { color: var(--green); }
+.status.disconnected { color: var(--red); }
+
+main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+.panel { display: none; } .panel.active { display: block; }
+.empty { text-align: center; padding: 4rem 1rem; color: var(--muted); }
+.empty h2 { margin-bottom: .5rem; color: var(--text); }
+.empty code { background: var(--surface2); padding: .15rem .4rem; border-radius: 4px; font-size: .85rem; }
+
+/* Dashboard */
+.team-section { margin-bottom: 2rem; }
+.team-header { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+.agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.agent-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; position: relative; overflow: hidden; transition: border-color .2s; }
+.agent-card:hover { border-color: var(--accent); }
+.agent-card .color-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.agent-card .agent-id { font-weight: 600; font-size: 1rem; margin-bottom: .25rem; }
+.agent-card .agent-role { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.agent-card .agent-status { display: inline-block; margin-top: .75rem; font-size: .75rem; padding: .2rem .6rem; border-radius: 99px; }
+.agent-status.active { background: rgba(16,185,129,.15); color: var(--green); }
+.agent-status.idle { background: rgba(245,158,11,.15); color: var(--amber); }
+.agent-card .inbox-count { position: absolute; top: 1rem; right: 1rem; background: var(--accent); color: #fff; font-size: .7rem; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+/* Messages */
+.messages-controls { display: flex; gap: .75rem; margin-bottom: 1rem; }
+.messages-controls select { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: .4rem .75rem; border-radius: 6px; font-size: .85rem; }
+.message-stream { display: flex; flex-direction: column; gap: .5rem; max-height: 70vh; overflow-y: auto; }
+.msg { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .75rem 1rem; }
+.msg .msg-meta { font-size: .75rem; color: var(--muted); margin-bottom: .25rem; display: flex; gap: .5rem; }
+.msg .msg-meta .from { color: var(--cyan); font-weight: 600; }
+.msg .msg-meta .to { color: var(--amber); }
+.msg .msg-text { font-size: .9rem; }
+
+/* Kanban */
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.kanban-col h3 { margin-bottom: .75rem; font-size: .95rem; }
+.kanban-cards { display: flex; flex-direction: column; gap: .5rem; min-height: 100px; }
+.task-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+.task-card .task-title { font-weight: 600; font-size: .9rem; margin-bottom: .25rem; }
+.task-card .task-desc { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+.task-card .task-assignee { font-size: .75rem; color: var(--cyan); }
+
+/* History */
+.history-list { display: flex; flex-direction: column; gap: .5rem; }
+.muted { color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  header { flex-wrap: wrap; }
+  .kanban { grid-template-columns: 1fr; }
+  .agents-grid { grid-template-columns: 1fr; }
+}

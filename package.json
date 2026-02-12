@@ -1,0 +1,15 @@
+{
+  "name": "agent-dashboard",
+  "version": "1.0.0",
+  "description": "Claude Code Agent Teams Surveillance Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node create-demo-data.js && node server.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "express": "^4.18.2",
+    "ws": "^8.16.0"
+  }
+}
